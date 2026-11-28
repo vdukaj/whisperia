@@ -651,6 +651,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     if (old > save.best) save.best = old;
   } catch (e) {}
   if (!save.pz || typeof save.pz !== 'object') save.pz = {};
+  if (!save.fz || typeof save.fz !== 'object') save.fz = null;
   if (typeof save.last !== 'string') save.last = '';
   if (!save.themeChosen) save.theme = 'sakura';
   if (save.diff !== 'calm' && save.diff !== 'classic' && save.diff !== 'tough') save.diff = save.gentle ? 'calm' : 'classic';
@@ -1317,6 +1318,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     F.gAcc = 0; F.lockAcc = 0; F.resets = 0; F.lowest = 0;
     if (fCollides(F.cur.cells, F.cur.x, F.cur.y)) { renderF(); endF(); return; }
     updateBoxes();
+    fzSave();
   }
   function onMoved() {
     if (fCollides(F.cur.cells, F.cur.x, F.cur.y + 1) && F.resets < 15) { F.lockAcc = 0; F.resets++; }
@@ -1499,7 +1501,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     $('fover').classList.add('show');
   }
   function endF() {
-    F.over = true; F.soft = false;
+    F.over = true; F.soft = false; fzClear();
     var again = function () { startFall(F.mode, F.lv); };
     var best = F.mode === 'endless' && F.score >= save.fbest && F.score > 0 ? ' (new best)' : '';
     fOverlay('Stack is full', F.mode === 'level' ? 'The stack reached the top. Try the level again.' : 'Final score ' + F.score + best, [
@@ -1508,7 +1510,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     ]);
   }
   function winF() {
-    F.won = true;
+    F.won = true; fzClear();
     save.fdone[F.lv] = 1; persist();
     var L = F.lv, btns = [];
     if (L < TOTAL) btns.push({ label: 'Next level', primary: true, fn: function () { startFall('level', L + 1); } });
@@ -1519,12 +1521,14 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
   function pauseF(on) {
     if (!F || F.over || F.won) return;
     F.paused = on;
+    if (on) fzSave();
     if (on) fOverlay('Paused', 'Take your time.', [{ label: 'Resume', primary: true, fn: function () { pauseF(false); } }, { label: 'Menu', fn: leaveFall }]);
     else $('fover').classList.remove('show');
   }
   function stopFall() { if (F) { cancelAnimationFrame(F.raf); F = null; } }
   function leaveFall() {
     var m = F ? F.mode : 'endless';
+    fzSave();
     stopFall();
     m === 'level' ? openLevels('fall') : openBlocks();
   }
@@ -1546,6 +1550,37 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     spawn();
     updateF(); renderF();
     F.raf = requestAnimationFrame(fLoop);
+  }
+
+  /* ---------- keep a falling-blocks game in progress ---------- */
+  function fzSave() {
+    if (!F || F.over || F.won || F.clearing || !F.cur) return;
+    save.fz = { mode: F.mode, lv: F.lv, board: F.board, pid: F.pid, gem: F.gem, pidNext: F.pidNext, cur: F.cur, hold: F.hold, holdUsed: F.holdUsed, bag: F.bag, queue: F.queue, score: F.score, lines: F.lines, level: F.level, got: F.got, multi: F.multi, goal: F.goal, tier: F.tier, baseMs: F.baseMs };
+    save.last = 'fall';
+    persist();
+  }
+  function fzClear() { save.fz = null; if (save.last === 'fall') save.last = ''; persist(); }
+  function fzOk() {
+    var s = save.fz, n = FW * FH;
+    return !!s && typeof s === 'object' && (s.mode === 'endless' || s.mode === 'level') && Array.isArray(s.board) && s.board.length === n && Array.isArray(s.pid) && s.pid.length === n && Array.isArray(s.gem) && s.gem.length === n &&
+      !!s.cur && Array.isArray(s.cur.cells) && !!PIECES[s.cur.k] && Array.isArray(s.queue) && Array.isArray(s.bag) && (s.mode === 'endless' || (s.tier >= 0 && s.tier < TIERS.length));
+  }
+  function resumeFall() {
+    if (!fzOk()) return false;
+    stopFall();
+    var s = save.fz;
+    F = { mode: s.mode, lv: s.lv || 0, board: s.board, pid: s.pid, gem: s.gem, pidNext: s.pidNext || 1, cur: s.cur, hold: s.hold || null, holdUsed: !!s.holdUsed, bag: s.bag, queue: s.queue, score: s.score || 0, lines: s.lines || 0, level: s.level || 1, got: s.got || 0, multi: s.multi || 0,
+      goal: s.goal || null, tier: s.tier || 0, baseMs: s.baseMs || 900, over: false, won: false, paused: true, clearing: false, clearRows: {}, gAcc: 0, lockAcc: 0, resets: 0, lowest: 0, soft: false, interval: 900, last: 0, raf: 0 };
+    F.interval = calcInterval();
+    $('fTitle').textContent = F.mode === 'level' ? 'Level ' + F.lv + '  ' + TIERS[F.tier][0] : 'Endless';
+    $('fover').classList.remove('show');
+    show('fall');
+    buildFBoard();
+    updateBoxes();
+    updateF(); renderF();
+    F.raf = requestAnimationFrame(fLoop);
+    fOverlay('Welcome back', 'Your game is paused.', [{ label: 'Resume', primary: true, fn: function () { pauseF(false); } }, { label: 'Menu', fn: leaveFall }]);
+    return true;
   }
 
   /* falling controls: buttons, keyboard and touch gestures on the board */
@@ -1638,7 +1673,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
       return;
     }
     clearTimeout(resetArmed); resetArmed = null;
-    save.run = null; save.pz = {}; save.last = ''; save.done = {}; save.best = 0; save.fdone = {}; save.fbest = 0; save.sdone = {}; save.msolved = { easy: 0, medium: 0, hard: 0 }; save.wsolved = { easy: 0, medium: 0, hard: 0 }; save.ssolved = { easy: 0, medium: 0, hard: 0 }; persist();
+    save.run = null; save.pz = {}; save.fz = null; save.last = ''; save.done = {}; save.best = 0; save.fdone = {}; save.fbest = 0; save.sdone = {}; save.msolved = { easy: 0, medium: 0, hard: 0 }; save.wsolved = { easy: 0, medium: 0, hard: 0 }; save.ssolved = { easy: 0, medium: 0, hard: 0 }; persist();
     $('resetSmall').textContent = 'Progress cleared.';
   });
 
@@ -2494,7 +2529,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
   function countTrue(a, f) { var n = 0; for (var i = 0; i < a.length; i++) if (f(a[i], i)) n++; return n; }
   /* what the Continue card on the home screen should offer: the game played last, else any other game in progress */
   function continueInfo() {
-    var order = [save.last, 'blocks', 'math', 'sudoku', 'word'], seen = {}, i, kind;
+    var order = [save.last, 'blocks', 'fall', 'math', 'sudoku', 'word'], seen = {}, i, kind;
     for (i = 0; i < order.length; i++) {
       kind = order[i];
       if (!kind || seen[kind]) continue;
@@ -2502,6 +2537,11 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
       if (kind === 'blocks') {
         var r = save.run && runOk(save.run) ? save.run : null;
         if (r) return { kind: kind, t: 'Blocks', sub: r.mode === 'level' ? r.title : 'Endless  \u00b7  ' + r.score + ' points', pct: r.mode === 'level' && r.goal > 0 ? Math.min(100, Math.round(100 * (r.got || 0) / r.goal)) : -1 };
+      } else if (kind === 'fall') {
+        if (fzOk()) {
+          var f = save.fz, g = f.goal, cur = g ? (g.type === 'lines' ? f.lines : g.type === 'gems' ? f.got : f.multi) : 0;
+          return { kind: kind, t: 'Falling Blocks', sub: f.mode === 'level' ? 'Level ' + f.lv : 'Endless  \u00b7  ' + f.score + ' points', pct: f.mode === 'level' && g && g.target > 0 ? Math.min(100, Math.round(100 * cur / g.target)) : -1 };
+        }
       } else if (pzOk(kind)) {
         var s = save.pz[kind];
         if (kind === 'math') return { kind: kind, t: 'Crossword', sub: MD[s.dk].name, pct: Math.round(100 * Object.keys(s.placed).length / Math.max(1, s.blanks.length)) };
@@ -2515,6 +2555,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     var c = continueInfo();
     if (!c) return false;
     if (c.kind === 'blocks') return resumeGame();
+    if (c.kind === 'fall') return resumeFall();
     if (c.kind === 'math') resumeMath(); else if (c.kind === 'word') resumeWord(); else resumeSudoku();
     return true;
   }
