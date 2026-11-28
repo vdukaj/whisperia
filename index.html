@@ -321,7 +321,6 @@ body:not([data-view="home"]):not([data-view="cat"]):not([data-view="blocks"]):no
 .mt.glow { animation: glowup 1.1s ease both; animation-delay: var(--d, 0ms); }
 @keyframes glowup { 0% { filter: none; } 45% { filter: brightness(1.22) saturate(1.15); transform: translateY(-3px); } 100% { filter: brightness(1.06); transform: none; } }
 @keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-3px); } 70% { transform: translateX(3px); } }
-#mover { background: rgba(30,20,14,.62); }
 #mmsg { margin: 0; width: var(--mw); text-align: center; color: var(--muted); font-size: calc(15px * var(--tz)); min-height: 22px; }
 #mtray { width: var(--mw); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 10px; border-radius: 16px; min-height: 70px;
   background: linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.02)), var(--grain), var(--slot); background-size: auto, 320px 320px, auto; box-shadow: inset 0 3px 8px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.3); }
@@ -354,7 +353,6 @@ body:not([data-view="home"]):not([data-view="cat"]):not([data-view="blocks"]):no
 .wc0.hn { animation: hintw 1s ease-in-out 4; }
 @keyframes hintw { 50% { background: var(--accent); color: var(--onaccent); transform: scale(1.12); } }
 .wc0.glow { animation: glowup 1.1s ease both; animation-delay: var(--d, 0ms); }
-#wover { background: rgba(30,20,14,.62); }
 #wmsg { margin: 0; width: var(--mw); text-align: center; color: var(--muted); font-size: calc(15px * var(--tz)); min-height: 22px; }
 #wtheme { margin: 0; color: var(--muted); font-size: calc(14px * var(--tz)); letter-spacing: .06em; text-transform: uppercase; }
 #wlist { width: var(--mw); display: flex; flex-wrap: wrap; gap: 8px 8px; justify-content: center; padding: 12px; border-radius: 16px;
@@ -388,7 +386,6 @@ body:not([data-view="home"]):not([data-view="cat"]):not([data-view="blocks"]):no
 #spal { width: var(--mw); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px; border-radius: 16px;
   background: linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.02)), var(--grain), var(--slot); background-size: auto, 320px 320px, auto; box-shadow: inset 0 3px 8px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.3); }
 .sp.er { color: var(--text); font-size: calc(var(--mcs) * .4 * var(--nz)); }
-#sover { background: rgba(30,20,14,.62); }
 #smsg { margin: 0; width: var(--mw); text-align: center; color: var(--muted); font-size: calc(15px * var(--tz)); min-height: 22px; }
 .seg { display: flex; gap: 8px; width: var(--mw); }
 .seg .chip { flex: 1; min-height: 44px; }
@@ -1862,7 +1859,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
     var availW = Math.min(window.innerWidth - 32, 440) - 20;
     var cs = Math.floor((availW - 3 * (M.W - 1)) / M.W), availH = document.documentElement.getAttribute('data-sz') === 'normal' ? window.innerHeight - 400 : 4000;
     cs = Math.min(cs, Math.floor((availH - 3 * (M.H - 1) - 20) / M.H), 58);
-    cs = Math.max(cs, 30);
+    cs = Math.max(cs, 24);
     mBoardEl.style.setProperty('--mcs', cs + 'px');
     mBoardEl.style.gridTemplateColumns = 'repeat(' + M.W + ',' + cs + 'px)';
     mBoardEl.style.gridTemplateRows = 'repeat(' + M.H + ',' + cs + 'px)';
@@ -2121,7 +2118,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
   }
   function buildWord() {
     var N = W.n, avail = Math.min(window.innerWidth - 32, 440) - 20;
-    wcs = Math.max(28, Math.min(46, Math.floor((avail - 2 * (N - 1)) / N)));
+    wcs = Math.max(22, Math.min(46, Math.floor((avail - 2 * (N - 1)) / N)));
     wBoardEl.style.setProperty('--mcs', wcs + 'px');
     wBoardEl.style.gridTemplateColumns = 'repeat(' + N + ',' + wcs + 'px)';
     wBoardEl.style.gridTemplateRows = 'repeat(' + N + ',' + wcs + 'px)';
@@ -2336,7 +2333,7 @@ html[data-sz="xl"] { --tz: 1.25; --nz: 1.2; }
   function buildSudoku() {
     var n = SU.n, d = SU.d, nbx = n / d.bc, nby = n / d.br;
     var avail = Math.min(window.innerWidth - 32, 440) - 20, extra = (n - 1) * 2 + (nbx - 1 + nby - 1) * 4;
-    var cs = Math.max(30, Math.min(n <= 4 ? 78 : n <= 6 ? 64 : 58, Math.floor((avail - extra) / n)));
+    var cs = Math.max(24, Math.min(n <= 4 ? 78 : n <= 6 ? 64 : 58, Math.floor((avail - extra) / n)));
     sBoardEl.style.setProperty('--mcs', cs + 'px');
     var cols = [], rows = [], i;
     for (i = 0; i < n; i++) { if (i > 0 && i % d.bc === 0) cols.push('6px'); cols.push(cs + 'px'); }
