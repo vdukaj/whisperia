@@ -58,9 +58,10 @@ var SU = null, sBoardEl = $('sboard'), sPalEl = $('spal'), sOv = $('sover'), sMs
 function sSay(t) { sMsg.textContent = t || ' '; }
 function sPic() { return save.spic !== false && SU.n <= 6; }
 function sSym(v) { return sPic() ? '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:68%;height:68%">' + SDPIC[v - 1] + '</svg>' : String(v); }
-function startSudoku(dk) {
+function startSudoku(dk, rnd) {
+  if (!rnd) dailyRun = null;
   curCat = 'numbers';
-  SU = genSudoku(dk, Math.random);
+  SU = genSudoku(dk, rnd || Math.random);
   SU.sel = null; SU.hist = []; SU.flash = {}; SU.solved = false;
   sOv.classList.remove('show'); sOv.innerHTML = '';
   $('sTitle').textContent = 'Sudoku  ·  ' + SD[dk].name;
@@ -69,6 +70,7 @@ function startSudoku(dk) {
   levelKind = 'sudoku';
   show('sudoku');
   buildSudoku();
+  syncDailyUI();
 }
 function buildSudoku() {
   var n = SU.n, d = SU.d, nbx = n / d.bc, nby = n / d.br;

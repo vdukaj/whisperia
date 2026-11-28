@@ -160,11 +160,13 @@ var M = null, mBoardEl = $('mboard'), mTrayEl = $('mtray'), mOv = $('mover'), mM
 function mSay(t) { mMsg.textContent = t || ' '; }
 function mVal(k) { var c = M.cells[k]; if (M.blankSet[k]) return M.placed[k] === undefined ? undefined : M.tiles[M.placed[k]].v; return c.val; }
 function mSnap() { M.hist.push(JSON.stringify(M.placed)); if (M.hist.length > 60) M.hist.shift(); }
-function startMath(dk) {
+function startMath(dk, rnd) {
+  if (!rnd) dailyRun = null;
+  rnd = rnd || Math.random;
   curCat = 'numbers';
   var g = null;
-  for (var i = 0; i < 6 && !g; i++) g = genMath(dk, Math.random);
-  if (!g) { g = genMath('easy', Math.random); dk = 'easy'; }
+  for (var i = 0; i < 6 && !g; i++) g = genMath(dk, rnd);
+  if (!g) { g = genMath('easy', rnd); dk = 'easy'; }
   g.blankSet = {}; g.blanks.forEach(function (k) { g.blankSet[k] = 1; });
   var vals = g.blanks.map(function (k) { return g.sol[k]; }).sort(function (a, b) { return a - b; });
   g.tiles = vals.map(function (v, i) { return { id: i, v: v }; });
@@ -176,6 +178,7 @@ function startMath(dk) {
   levelKind = 'math';
   show('math');
   buildMath();
+  syncDailyUI();
 }
 function buildMath() {
   var availW = Math.min(window.innerWidth - 32, 440) - 20;

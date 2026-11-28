@@ -15,6 +15,8 @@ try {
 if (!save.pz || typeof save.pz !== 'object') save.pz = {};
 if (!save.fz || typeof save.fz !== 'object') save.fz = null;
 if (typeof save.last !== 'string') save.last = '';
+if (!save.daily || typeof save.daily !== 'object') save.daily = null;
+if (!save.dz || typeof save.dz !== 'object') save.dz = null;
 if (!save.themeChosen) save.theme = 'sakura';
 if (save.diff !== 'calm' && save.diff !== 'classic' && save.diff !== 'tough') save.diff = save.gentle ? 'calm' : 'classic';
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }

@@ -77,3 +77,4 @@ body[data-view="home"] .hfoot { display: flex; }
 .hbar u { display: block; height: 100%; width: 0; background: var(--pq-ink); opacity: .55; }
 .hlinks { display: flex; align-items: center; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--pq-sub); text-shadow: 0 0 10px var(--scene-bg); }
 .hlinks button { background: none; border: 0; padding: 6px 2px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.hcard.done { opacity: .72; cursor: default; }

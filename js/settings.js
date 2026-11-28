@@ -31,7 +31,7 @@ $('optReset').addEventListener('click', function () {
     return;
   }
   clearTimeout(resetArmed); resetArmed = null;
-  save.run = null; save.pz = {}; save.fz = null; save.last = ''; save.done = {}; save.best = 0; save.fdone = {}; save.fbest = 0; save.sdone = {}; save.msolved = { easy: 0, medium: 0, hard: 0 }; save.wsolved = { easy: 0, medium: 0, hard: 0 }; save.ssolved = { easy: 0, medium: 0, hard: 0 }; persist();
+  save.run = null; save.pz = {}; save.fz = null; save.last = ''; save.daily = null; save.dz = null; dailyRun = null; save.done = {}; save.best = 0; save.fdone = {}; save.fbest = 0; save.sdone = {}; save.msolved = { easy: 0, medium: 0, hard: 0 }; save.wsolved = { easy: 0, medium: 0, hard: 0 }; save.ssolved = { easy: 0, medium: 0, hard: 0 }; persist();
   $('resetSmall').textContent = 'Progress cleared.';
 });
 

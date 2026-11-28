@@ -68,11 +68,13 @@ function genWord(dk, rnd) {
 
 var W = null, wBoardEl = $('wboard'), wListEl = $('wlist'), wOv = $('wover'), wMsg = $('wmsg'), wcs = 36;
 function wSay(t) { wMsg.textContent = t || ' '; }
-function startWord(dk) {
+function startWord(dk, rnd) {
+  if (!rnd) dailyRun = null;
+  rnd = rnd || Math.random;
   curCat = 'words';
   var g = null;
-  for (var i = 0; i < 4 && !g; i++) g = genWord(dk, Math.random);
-  if (!g) { g = genWord('easy', Math.random); dk = 'easy'; }
+  for (var i = 0; i < 4 && !g; i++) g = genWord(dk, rnd);
+  if (!g) { g = genWord('easy', rnd); dk = 'easy'; }
   g.cellCol = {}; g.sel = []; g.anchor = null; g.hint = null; g.solved = false; g.drag = null;
   W = g;
   wOv.classList.remove('show'); wOv.innerHTML = '';
@@ -82,6 +84,7 @@ function startWord(dk) {
   levelKind = 'word';
   show('word');
   buildWord();
+  syncDailyUI();
 }
 function buildWord() {
   var N = W.n, avail = Math.min(window.innerWidth - 32, 440) - 20;

@@ -3,6 +3,8 @@ $('goAdv').addEventListener('click', function () { openLevels('puzzle'); });
 $('goFAdv').addEventListener('click', function () { openLevels('fall'); });
 $('goBlocks').addEventListener('click', openBlocks);
 $('hCont').addEventListener('click', function () { if (!resumeLast()) { openHome(); } });
+$('hDaily').addEventListener('click', startDaily);
+document.addEventListener('visibilitychange', function () { if (!document.hidden && document.body.dataset.view === 'home') refreshHome(); });
 $('catHome').addEventListener('click', openHome);
 $('blocksHome').addEventListener('click', openHome);
 $('goNumbers').addEventListener('click', function () { openCat('numbers'); });

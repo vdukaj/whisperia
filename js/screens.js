@@ -14,6 +14,7 @@ var CATS = {
   ] }
 };
 function refreshHome() {
+  refreshDaily();
   var c = $('hCont'), info = continueInfo();
   c.classList.toggle('hidden', !info);
   if (info) {
@@ -49,7 +50,7 @@ function openCat(key) {
   back.addEventListener('click', openHome); st.appendChild(back);
   show('cat');
 }
-function backCat() { openCat(curCat); }
+function backCat() { if (dailyRun) { dailyRun = null; syncDailyUI(); openHome(); return; } openCat(curCat); }
 function openBlocks() {
   $('advSub').textContent = doneCount(save.done) + ' of ' + TOTAL + ' done';
   $('endSub').textContent = save.best ? 'Best ' + save.best : 'No end';
