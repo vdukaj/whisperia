@@ -1,0 +1,30 @@
+/* Home scene: a painted backdrop per scheme and day/night, with live text and paper plaques on top */
+html[data-th="wisteria"][data-mode="day"] { --scene: url("../img/scene-wisteria-day.webp"); --scene-bg: #fbf7ef; --pq-fill: #fbf6ec; --pq-halo: #efe4f4; --pq-line: #8a6fba; --pq-ink: #3b2b4f; --pq-sub: #54456b; }
+html[data-th="wisteria"][data-mode="night"] { --scene: url("../img/scene-wisteria-night.webp"); --scene-bg: #1b1a33; --pq-fill: #2b2850; --pq-halo: #3a3470; --pq-line: #b9a6ef; --pq-ink: #efe8fb; --pq-sub: #c9bfe0; }
+html[data-th="sakura"][data-mode="day"] { --scene: url("../img/scene-sakura-day.webp"); --scene-bg: #fbf3ea; --pq-fill: #fffaf3; --pq-halo: #f8e6ec; --pq-line: #c47a95; --pq-ink: #4a2f3c; --pq-sub: #6b4a58; }
+html[data-th="sakura"][data-mode="night"] { --scene: url("../img/scene-sakura-night.webp"); --scene-bg: #241a2e; --pq-fill: #33264a; --pq-halo: #46325e; --pq-line: #f0b6c8; --pq-ink: #fbeaf0; --pq-sub: #e6c9d6; }
+html[data-th="maple"][data-mode="day"] { --scene: url("../img/scene-maple-day.webp"); --scene-bg: #fbf1e2; --pq-fill: #fff6ea; --pq-halo: #f8e4cf; --pq-line: #b8663f; --pq-ink: #4a2a20; --pq-sub: #6e4a3a; }
+html[data-th="maple"][data-mode="night"] { --scene: url("../img/scene-maple-night.webp"); --scene-bg: #241416; --pq-fill: #3a2226; --pq-halo: #4a2a2e; --pq-line: #e8905a; --pq-ink: #fbeadf; --pq-sub: #e6cdbf; }
+html[data-th="walnut"][data-mode="day"] { --scene: url("../img/scene-walnut-day.webp"); --scene-bg: #f6ede0; --pq-fill: #fffaf0; --pq-halo: #f6e8d2; --pq-line: #9a7048; --pq-ink: #3e2a1c; --pq-sub: #5e4636; }
+html[data-th="walnut"][data-mode="night"] { --scene: url("../img/scene-walnut-night.webp"); --scene-bg: #211811; --pq-fill: #33261a; --pq-halo: #46341f; --pq-line: #d4a86a; --pq-ink: #f6ead8; --pq-sub: #d8c6ac; }
+html[data-th="birch"][data-mode="day"] { --scene: url("../img/scene-birch-day.webp"); --scene-bg: #f6f0e2; --pq-fill: #fffcf2; --pq-halo: #f2efd6; --pq-line: #959558; --pq-ink: #373a25; --pq-sub: #585c3f; }
+html[data-th="birch"][data-mode="night"] { --scene: url("../img/scene-birch-night.webp"); --scene-bg: #1e1c14; --pq-fill: #2a281c; --pq-halo: #3a3626; --pq-line: #cdbf78; --pq-ink: #f6f2e0; --pq-sub: #d6d0b4; }
+html[data-th="moss"][data-mode="day"] { --scene: url("../img/scene-moss-day.webp"); --scene-bg: #e4eee4; --pq-fill: #f6fbf4; --pq-halo: #e2eedf; --pq-line: #5f8a74; --pq-ink: #1f3428; --pq-sub: #3e5a4c; }
+html[data-th="moss"][data-mode="night"] { --scene: url("../img/scene-moss-night.webp"); --scene-bg: #14201a; --pq-fill: #1d3026; --pq-halo: #2a4636; --pq-line: #9ad0a0; --pq-ink: #e8f6ea; --pq-sub: #bcd4c4; }
+html[data-th="dusk"][data-mode="day"] { --scene: url("../img/scene-dusk-day.webp"); --scene-bg: #f0f2f8; --pq-fill: #fbfcff; --pq-halo: #e6eaf8; --pq-line: #6f84b8; --pq-ink: #232c4a; --pq-sub: #44507a; }
+html[data-th="dusk"][data-mode="night"] { --scene: url("../img/scene-dusk-night.webp"); --scene-bg: #141828; --pq-fill: #1d2440; --pq-halo: #2a3460; --pq-line: #8ea6e8; --pq-ink: #eaf0ff; --pq-sub: #c0cce8; }
+#scene { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; background: var(--scene-bg, #fbf7ef) var(--scene) 50% 38% / cover no-repeat; }
+@media (min-aspect-ratio: 4/5) { #scene { background-size: auto 100%; background-position: 50% 0; } }
+body:is([data-view="home"],[data-view="cat"],[data-view="blocks"]) { background: var(--scene-bg, #fbf7ef); }
+body:is([data-view="home"],[data-view="cat"],[data-view="blocks"])::before { opacity: 0; }
+body:is([data-view="home"],[data-view="cat"],[data-view="blocks"]) #scene { display: block; }
+body:is([data-view="home"],[data-view="cat"],[data-view="blocks"]) :is(#branch, .scatter, #petals, .logo) { display: none; }
+:is(#home,#cat,#blocks) h1, :is(#home,#cat,#blocks) .tag { font-family: 'Fraunces', Georgia, serif; text-shadow: 0 0 14px var(--scene-bg), 0 0 4px var(--scene-bg); }
+:is(#home,#cat,#blocks) h1 { font-weight: 400; font-size: calc(46px * var(--tz)); letter-spacing: 5px; color: var(--pq-ink); }
+:is(#home,#cat,#blocks) .tag { font-style: italic; font-size: calc(15px * var(--tz)); color: var(--pq-sub); }
+:is(#home,#cat,#blocks) .plaque { position: relative; width: min(300px, 100%); min-height: 64px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; padding: 12px 18px; text-align: center; background: color-mix(in srgb, var(--pq-fill) 66%, transparent); color: var(--pq-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pq-line) 50%, transparent), 0 0 22px color-mix(in srgb, var(--pq-halo) 55%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+:is(#home,#cat,#blocks) .plaque::after { content: ''; position: absolute; inset: 5px; border-radius: 12px; border: .6px solid rgba(201,165,106,.4); pointer-events: none; }
+:is(#home,#cat,#blocks) .plaque b { font-family: 'Fraunces', Georgia, serif; font-size: calc(18px * var(--tz)); font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; }
+:is(#home,#cat,#blocks) .plaque small { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: calc(13.5px * var(--tz)); opacity: 1; color: var(--pq-sub); }
+:is(#home,#cat,#blocks) .plaque:active { transform: translateY(1px) scale(.995); }
+:is(#home,#cat,#blocks) .link { font-family: 'Fraunces', Georgia, serif; font-size: calc(12px * var(--tz)); letter-spacing: 4px; text-transform: uppercase; color: var(--pq-sub); text-shadow: 0 0 10px var(--scene-bg); }

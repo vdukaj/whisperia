@@ -1,0 +1,79 @@
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/fraunces-normal.woff2") format("woff2"); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/fraunces-italic.woff2") format("woff2"); }
+@font-face { font-family: 'Zen Maru Gothic'; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/zen-maru-gothic-400.woff2") format("woff2"); }
+@font-face { font-family: 'Zen Maru Gothic'; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/zen-maru-gothic-500.woff2") format("woff2"); }
+@font-face { font-family: 'Zen Maru Gothic'; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/zen-maru-gothic-700.woff2") format("woff2"); }
+
+/* Layout: three full-screen views (home, level select, game) stacked in one frame. Wood look comes from a grain texture layered over theme colors. */
+:root {
+  --bg: #f8ebd3; --bg2: #ecd5ae; --frame: #e8c488; --frame2: #c99a63; --slot: #b88b5c;
+  --text: #4a3123; --muted: #8c6f55; --accent: #d94f78; --onaccent: #fffaf3; --plaque: #f0c898; --plaquetext: #4a2c1b;
+  --w1: #f4a3b8; --w2: #f7b86b; --w3: #9ccf7e; --w4: #78bfd8; --w5: #b69be3; --w6: #f2d36a; --w7: #f28f7e; --wg: #7d5d44;
+  --grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.09 0 0 0 0 0.03 0.95 0 0 0 -0.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bl0: #fde8ef; --bl1: #f8bccd; --bl2: #ec6f95; --bl3: #e58aa6; --bl4: #cf4570;
+  --k1: #d6a265; --k2: #b5645a; --k3: #8d9f78; --k4: #6f8c9c; --k5: #9b7592; --k6: #dcc48c; --k7: #8c6247;
+  --gap: 0px; --tz: 1; --nz: 1;
+  --boardsize: min(calc(100vw - 32px), calc(100dvh - 300px), 480px);
+  color-scheme: light;
+}
+html[data-th="walnut"] {
+  --bl0: #fbeedb; --bl1: #f6cf9a; --bl2: #e49a4c; --bl3: #d08a40; --bl4: #a8561f;
+  --bg: #2a2019; --bg2: #1d1510; --frame: #5a4331; --frame2: #3f2e21; --slot: #1a120d;
+  --text: #f1e6d6; --muted: #b3a08a; --accent: #e8b563; --onaccent: #231708; --plaque: #8a6642; --plaquetext: #fbf1e1;
+  --w1: #c99a62; --w2: #e5c993; --w3: #a65a40; --w4: #7d5539; --w5: #d8c8a6; --w6: #8e8d58; --w7: #b98a5a; --wg: #8b6b4b;
+  color-scheme: dark;
+}
+html[data-th="birch"] {
+  --bl0: #fffaf7; --bl1: #f7d6d0; --bl2: #e8a99f; --bl3: #dfa097; --bl4: #c0655c;
+  --bg: #efe5d3; --bg2: #e2d5bd; --frame: #c4a97f; --frame2: #a98f66; --slot: #d6c6a8;
+  --text: #3b2e22; --muted: #7d6a54; --accent: #9a5b2c; --onaccent: #fffaf3; --plaque: #c9a878; --plaquetext: #33261b;
+  --w1: #d49a52; --w2: #b8694a; --w3: #8d9a67; --w4: #6c8c9c; --w5: #b98aa0; --w6: #c9ae60; --w7: #d9825f; --wg: #9a8061;
+  color-scheme: light;
+}
+html[data-th="moss"] {
+  --bl0: #faf6d9; --bl1: #e6dc98; --bl2: #c9b45a; --bl3: #b9a550; --bl4: #8a7a2e;
+  --bg: #1f2b25; --bg2: #151e19; --frame: #4a5d49; --frame2: #34443a; --slot: #121a16;
+  --text: #e6eee4; --muted: #9db09c; --accent: #d7c27a; --onaccent: #231708; --plaque: #66805e; --plaquetext: #f4f8ee;
+  --w1: #c9a46a; --w2: #dccf9c; --w3: #8aae82; --w4: #a86f55; --w5: #6f9a9a; --w6: #b7b07a; --w7: #d98a74; --wg: #7b8c6a;
+}
+html[data-th="dusk"] {
+  --bl0: #f1eefc; --bl1: #cfc6f2; --bl2: #9d8de0; --bl3: #8b7cc8; --bl4: #5e4fa8;
+  --bg: #1d2030; --bg2: #141624; --frame: #46506c; --frame2: #333b52; --slot: #11131f;
+  --text: #e8eaf4; --muted: #9ca3bd; --accent: #f0c27a; --onaccent: #231708; --plaque: #5b6788; --plaquetext: #f5f6fc;
+  --w1: #d9a470; --w2: #9db6d8; --w3: #c47f8d; --w4: #8e86c9; --w5: #7ebfae; --w6: #e0cd8a; --w7: #e58a8a; --wg: #6a7391;
+}
+html[data-th="maple"] {
+  --bl0: #ffd6cf; --bl1: #ee7a72; --bl2: #c42a2d; --bl3: #b8403c; --bl4: #7a1417;
+  --bg: #2a1618; --bg2: #1c0e10; --frame: #6b3a33; --frame2: #4a2723; --slot: #170c0d;
+  --text: #f6e6e0; --muted: #b79890; --accent: #f0b36a; --onaccent: #231708; --plaque: #8a4a3e; --plaquetext: #fdf0ea;
+  --w1: #e08a6c; --w2: #f0c27a; --w3: #8aa37a; --w4: #6f98a6; --w5: #c78aa0; --w6: #e6d08a; --w7: #d36a5c; --wg: #8b5d52;
+  color-scheme: dark;
+}
+html[data-th="wisteria"] {
+  --bl0: #f6f1fd; --bl1: #dccdf5; --bl2: #b79be6; --bl3: #9a7fd0; --bl4: #6d52b0;
+  --bg: #f0eaf5; --bg2: #e2d8ec; --frame: #d3b68c; --frame2: #b59568; --slot: #c8ae8a;
+  --text: #3a2d44; --muted: #7b6c8a; --accent: #8a5fc9; --onaccent: #fffaff; --plaque: #dec5a2; --plaquetext: #3f2c22;
+  --w1: #c9a8ec; --w2: #f0c98a; --w3: #a9cf9a; --w4: #8fc0dc; --w5: #d6a6d0; --w6: #ecd88c; --w7: #eaa69a; --wg: #9a8aa8;
+  color-scheme: light;
+}
+.hbtn { position: fixed; top: max(16px, env(safe-area-inset-top)); z-index: 5; width: 46px; height: 46px; border-radius: 50%; border: 0; padding: 0; display: none; align-items: center; justify-content: center; cursor: pointer; color: var(--pq-ink); background: color-mix(in srgb, var(--pq-fill) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pq-line) 50%, transparent), 0 0 16px color-mix(in srgb, var(--pq-halo) 50%, transparent); -webkit-tap-highlight-color: transparent; }
+.hgear { right: 16px; } .hprof { left: 16px; }
+body[data-view="home"] .hbtn { display: flex; }
+.hfoot { position: fixed; z-index: 4; left: 0; right: 0; bottom: 70px; display: none; flex-direction: column; align-items: center; gap: 22px; pointer-events: none; }
+.hfoot > * { pointer-events: auto; }
+body[data-view="home"] .hfoot { display: flex; }
+@media (max-height: 780px) { .hfoot { position: static; margin-top: 16px; gap: 16px; } }
+.hcards { display: flex; gap: 12px; justify-content: center; width: min(300px, 100%); }
+.hcard { flex: 1 1 0; max-width: 144px; height: 92px; border-radius: 14px; border: 0; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: 'Fraunces', Georgia, serif; color: var(--pq-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--pq-halo) 60%, var(--pq-fill)), color-mix(in srgb, var(--pq-fill) 70%, transparent));
+  box-shadow: 0 0 0 1.2px color-mix(in srgb, var(--pq-line) 80%, transparent), 0 4px 16px color-mix(in srgb, var(--pq-halo) 55%, transparent); }
+.hcard.hidden { display: none; }
+.hcard:only-child, .hcard.solo { max-width: 300px; }
+.hcard small { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--pq-sub); }
+.hcard b { font-size: 16px; font-weight: 600; margin: 4px 0 2px; letter-spacing: .5px; }
+.hcard i { font-size: 12px; color: var(--pq-sub); font-style: italic; }
+.hbar { width: 84px; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--pq-line) 40%, transparent); margin-top: 7px; overflow: hidden; }
+.hbar.hidden { display: none; }
+.hbar u { display: block; height: 100%; width: 0; background: var(--pq-ink); opacity: .55; }
+.hlinks { display: flex; align-items: center; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--pq-sub); text-shadow: 0 0 10px var(--scene-bg); }
+.hlinks button { background: none; border: 0; padding: 6px 2px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
